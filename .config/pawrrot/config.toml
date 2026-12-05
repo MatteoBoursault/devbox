@@ -1,0 +1,16 @@
+# pawrrot — configuration
+[model]
+name = "small"
+auto_download = true
+
+[audio]
+input_device = "hw:CARD=0,DEV=0"
+# gain appliqué via amixer avant capture (0 = muet)
+capture_gain = 60
+mic_boost = 50
+
+[transcription]
+# décommenter pour forcer la langue (ex. "fr")
+# language = "fr"
+translate = false
+threads = 2

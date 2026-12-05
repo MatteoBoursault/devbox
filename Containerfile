@@ -9,7 +9,7 @@ ENV PATH=/usr/lib/rustup/bin:$CARGO_HOME/bin:$HERDR_INSTALL_DIR:$BUN_INSTALL/bin
 
 RUN pacman -Syu --noconfirm --needed \
   # base
-  base-devel git curl wget sudo just ttf-hack-nerd \
+  base-devel git curl wget sudo just ttf-hack-nerd cmake \
   # language framework
   rustup bun \
   # tools
@@ -57,6 +57,6 @@ RUN paru -S --noconfirm grex rtk-bin
 USER root
 RUN chmod -R a+rwX $RUSTUP_HOME $CARGO_HOME $HERDR_INSTALL_DIR $BUN_INSTALL
 
-# spydog (optionnel)
 RUN cargo install --git https://github.com/MatteoBoursault/spydog.git || true
+RUN cargo install --git https://github.com/MatteoBoursault/pawrrot.git || true
 RUN pacman -Scc --noconfirm
