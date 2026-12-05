@@ -7,9 +7,9 @@ herdr_update := if env_var_or_default("HERDR_ENV", "") == "1" {
 }
 
 update:
-    sudo pacman -Syu --noconfirm
-    paru -Syu --noconfirm
-    rustup update
+    -sudo pacman -Syu --noconfirm
+    -paru -Syu --noconfirm
+    -rustup update
     {{ herdr_update }}
     bun update -g
     PI_CODING_AGENT_DIR="$HOME/.config/pi" pi update --all
