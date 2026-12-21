@@ -16,7 +16,7 @@ RUN pacman -Syu --noconfirm --needed \
   fish starship kitty yazi neovim \
   bat eza zoxide skim ripgrep fd \
   bandwhich btop difftastic procs trash-cli \
-  d2 \
+  d2 wl-clipboard\
   # lsp/linter/formatter
   uv ruff mypy \
   tree-sitter-cli clang cppcheck \
@@ -55,8 +55,6 @@ RUN git clone https://aur.archlinux.org/paru.git && \
 RUN paru -S --noconfirm grex rtk-bin
 
 USER root
-RUN chmod -R a+rwX $RUSTUP_HOME $CARGO_HOME $HERDR_INSTALL_DIR $BUN_INSTALL
-
-# spydog (optionnel)
 RUN cargo install --git https://github.com/MatteoBoursault/spydog.git || true
+RUN chmod -R a+rwX $RUSTUP_HOME $CARGO_HOME $HERDR_INSTALL_DIR $BUN_INSTALL
 RUN pacman -Scc --noconfirm
