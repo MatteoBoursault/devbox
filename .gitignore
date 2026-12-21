@@ -39,6 +39,9 @@
 .config/pi/pi-hermes-memory/
 .config/pi/.pi-hermes-locks.sqlite*
 .config/pi/web-search-cache/
+.config/pi/mcp-last-seen-version.json
+.config/pi/mcp-onboarding.json
+.config/pi/pi-web-access/
 
 .config/omp/agent.db*
 .config/omp/history.db*
