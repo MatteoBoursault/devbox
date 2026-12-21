@@ -126,8 +126,8 @@ do
   Nvmap("n", function()
     return vim.v.count == 0 and "gk" or "k"
   end, "Up (wrap-aware)", { expr = true })
-  Nvmap("h", "l", "Right")
-  Nvmap("s", "h", "Left")
+  Nvmap("h", "h", "Right")
+  Nvmap("s", "l", "Left")
 
   -- Splits
   Nmap("<leader>sv", ":vsplit<CR>", "Split vertical")
@@ -424,7 +424,7 @@ do
   require("luasnip.loaders.from_vscode").lazy_load()
 
   require("blink.cmp").setup({
-    keymap = { preset = "default" },
+    keymap = { preset = "super-tab" },
     appearance = { nerd_font_variant = "mono" },
     completion = { documentation = { auto_show = false, auto_show_delay_ms = 500 } },
     sources = { default = { "lsp", "path", "snippets" } },
