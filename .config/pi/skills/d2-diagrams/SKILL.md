@@ -29,7 +29,7 @@ aux couleurs kanagawa (thème préfixé, voir l'étape 2).
      n'envoie pas les SVG comme image, il faut rasteriser d'abord ;
    - **texte seulement** : `d2 --target '' --stdout-format ascii f.d2 -`. Les lignes
      `success:` / `info:` partent sur stderr ; stdout ne contient que le dessin. Une
-     séquence ne se relit qu'avec `shape: sequence_diagram` (lifelines) : en
+     séquence ne se relit qu'avec `shape: sequence-diagram` (lifelines) : en
      `direction: right` brut, l'ASCII de ~6 acteurs est illisible.
 
 Ne pas livrer un diagramme qui n'a pas passé l'étape 1.
@@ -52,7 +52,7 @@ suivre les modifications.
 
 ```d2
 direction: right             # au niveau du board ou d'un conteneur ; haut par défaut
-shape: sequence_diagram      # diagramme de séquence : lifelines, lecture haut→bas propre
+shape: sequence-diagram      # diagramme de séquence : lifelines, lecture haut→bas propre
 
 client -> api: HTTPS         # label du lien après le second ":"
 api -> db: SQL
@@ -105,6 +105,10 @@ scenarios: { panne: {api -> db: "timeout"} }
 - `d2 validate` ne juge pas le fond : un diagramme valide peut être illisible (trop de
   nœuds, `direction` inadapté). C'est l'étape 3 qui tranche.
 - Accolades `{ }` dans un label d'arête (`a -> b: {x, y}`) sont lues comme un map →
-  guillemeter : `a -> b: "{x, y}"`. Idem sous `shape: sequence_diagram`.
-- Diagramme de séquence : `shape: sequence_diagram` (lifelines), pas `direction: right`
+  guillemeter : `a -> b: "{x, y}"`. Idem sous `shape: sequence-diagram`.
+- Diagramme de séquence : `shape: sequence-diagram` (lifelines), pas `direction: right`
   seul, sinon nœuds croisés et ASCII illisible.
+- `shape: class` : un nom de membre avec parenthèses (`+foo()`) → erreur « class fields
+  cannot have children ». Écrire le nom sans `()` ou le guillemeter.
+- dagre échoue parfois sur un `shape: class` à plusieurs arêtes (« route must have a
+  finite, non-zero segment length ») → `--layout elk` pour ce diagramme.
